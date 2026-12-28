@@ -1,0 +1,303 @@
+/* ============================================================
+   TEMA BIRU ORGANIK — Global Theme
+   Politeknik Akbara - Portal Kerja Sama
+   ============================================================ */
+
+:root{
+  --blue-900:#0b3d75;
+  --blue-700:#1a6fc4;
+  --blue-500:#2e9be6;
+  --blue-300:#7cc6f2;
+  --blue-100:#e6f4fd;
+  --ink:#0f2a4a;
+}
+
+/* ---------- Body & Background ---------- */
+body{
+  font-family:'Segoe UI', 'Poppins', system-ui, sans-serif !important;
+  color:var(--ink) !important;
+  background:
+    radial-gradient(1200px 600px at 110% -10%, rgba(46,155,230,.25), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(124,198,242,.35), transparent 60%),
+    linear-gradient(180deg,#ffffff 0%, #f3f9ff 100%) !important;
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* Blob dekoratif di background */
+body::before,
+body::after{
+  content:"";
+  position:fixed;
+  z-index:-1;
+  border-radius:50%;
+  filter:blur(2px);
+  pointer-events:none;
+}
+body::before{
+  width:520px;height:520px;
+  right:-160px;top:-160px;
+  background:radial-gradient(circle at 30% 30%, #2e9be6, #1a6fc4 60%, transparent 70%);
+  opacity:.25;
+}
+body::after{
+  width:640px;height:640px;
+  left:-220px;bottom:-220px;
+  background:radial-gradient(circle at 60% 40%, #7cc6f2, #2e9be6 60%, transparent 70%);
+  opacity:.22;
+}
+
+/* Pastikan wrapper (jika ada) transparan agar blob terlihat */
+body > div,
+body > main,
+.wrapper,
+.app-wrapper,
+.main-content,
+.content,
+main{
+  background:transparent !important;
+}
+
+/* ---------- Card ---------- */
+.card{
+  background:rgba(255,255,255,.88) !important;
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(46,155,230,.15) !important;
+  border-radius:20px !important;
+  box-shadow:0 10px 30px rgba(26,111,196,.08) !important;
+  padding:26px !important;
+}
+
+/* ---------- Banner Brand (khusus index) ---------- */
+.akbara-brand-banner{
+  position:relative;
+  background:linear-gradient(135deg, #0b3d75 0%, #1a6fc4 55%, #2e9be6 100%) !important;
+  border-radius:24px !important;
+  overflow:hidden;
+  box-shadow:0 18px 40px rgba(11,61,117,.25);
+}
+.akbara-brand-banner::after{
+  content:"";
+  position:absolute;
+  width:420px;height:420px;
+  right:-120px;bottom:-160px;
+  background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), transparent 65%);
+  border-radius:50%;
+  pointer-events:none;
+}
+.akbara-logo-image{display:block;width:100%;max-width:490px;height:auto;object-fit:contain}
+.akbara-brand-banner{display:flex;align-items:center;gap:28px;padding:28px;margin-bottom:18px;color:#fff}
+.akbara-brand-logo{flex:0 1 48%;min-width:0}
+.akbara-brand-copy{flex:1 1 52%}
+.akbara-brand-copy h1{margin:0 0 10px;color:#fff;line-height:1.2}
+.akbara-brand-copy p{margin:0;color:#e8eef7;line-height:1.6}
+
+/* ---------- Judul ---------- */
+h1,h2,h3{letter-spacing:-.3px;color:var(--blue-900)}
+.akbara-brand-copy h1{font-size:clamp(1.6rem,2.6vw,2.4rem)}
+.card h2{
+  font-weight:700;
+  margin-bottom:14px;
+  position:relative;
+  padding-left:14px;
+}
+.card h2::before{
+  content:"";
+  position:absolute;left:0;top:6px;bottom:6px;width:5px;border-radius:6px;
+  background:linear-gradient(180deg,#2e9be6,#0b3d75);
+}
+
+/* ---------- Form Controls ---------- */
+input[type="search"],
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="date"],
+input[type="number"],
+input[type="file"],
+select,
+textarea{
+  width:100%;
+  padding:12px 14px;
+  border:1px solid #cfe3f6;
+  border-radius:12px;
+  background:#f7fbff;
+  color:var(--ink);
+  outline:none;
+  transition:all .2s ease;
+  box-sizing:border-box;
+  font:inherit;
+}
+input:focus, select:focus, textarea:focus{
+  border-color:#2e9be6;
+  background:#fff;
+  box-shadow:0 0 0 4px rgba(46,155,230,.15);
+}
+label{
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  color:#3a5a7a;
+  margin-bottom:6px;
+  margin-top:10px;
+}
+label.check{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-weight:400;
+  margin-top:6px;
+}
+label.check input{width:auto}
+
+/* ---------- Tombol ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:11px 22px;
+  border-radius:999px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+  font-size:14px;
+  text-decoration:none;
+  transition:transform .15s ease, box-shadow .2s ease, background .2s ease;
+  background:linear-gradient(135deg,#2e9be6,#1a6fc4);
+  color:#fff !important;
+  box-shadow:0 8px 18px rgba(46,155,230,.35);
+  line-height:1.2;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 22px rgba(46,155,230,.45);color:#fff !important}
+.btn.secondary{
+  background:#e6f4fd !important;
+  color:var(--blue-900) !important;
+  box-shadow:inset 0 0 0 1px rgba(46,155,230,.25);
+}
+.btn.secondary:hover{background:#d5ebfb !important}
+.btn.danger{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff !important}
+
+/* ---------- Tabel ---------- */
+table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  margin-top:10px;
+  font-size:14px;
+}
+table th{
+  text-align:left;
+  padding:12px 14px;
+  background:linear-gradient(135deg,#eaf5fe,#d7ecfb);
+  color:var(--blue-900);
+  font-weight:700;
+  font-size:13px;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+}
+table th:first-child{border-top-left-radius:14px}
+table th:last-child{border-top-right-radius:14px}
+table td{
+  padding:14px;
+  border-bottom:1px solid #e7f1fb;
+  vertical-align:top;
+  background:rgba(255,255,255,.6);
+}
+table tr:hover td{background:#f2f9ff}
+table strong{color:var(--blue-900)}
+
+/* ---------- Pagination ---------- */
+.pagination a,
+.pagination span,
+.dashboard-pagination a,
+.dashboard-pagination span{
+  border-radius:12px !important;
+  transition:all .18s ease;
+}
+.pagination a:hover,
+.dashboard-pagination a:hover{
+  background:#e6f4fd;
+  border-color:#2e9be6;
+  transform:translateY(-1px);
+}
+.pagination .active,
+.dashboard-pagination .current{
+  background:linear-gradient(135deg,#2e9be6,#1a6fc4) !important;
+  border-color:transparent !important;
+  color:#fff !important;
+  box-shadow:0 8px 18px rgba(46,155,230,.35);
+}
+
+/* ---------- Grid & Actions ---------- */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+}
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+
+/* ---------- Alert & Badge ---------- */
+.alert{
+  padding:12px 16px;
+  border-radius:12px;
+  background:#e6f4fd;
+  border:1px solid #bfe0f7;
+  color:#0b3d75;
+  margin:12px 0;
+}
+.badge{
+  display:inline-block;
+  padding:5px 10px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+  background:#e6f4fd;
+  color:var(--blue-900);
+  border:1px solid rgba(46,155,230,.25);
+}
+.muted{color:#5a748f !important}
+
+/* ---------- Search Grid (index) ---------- */
+.search-grid{display:grid;grid-template-columns:minmax(220px,2fr) minmax(200px,1fr) minmax(200px,1fr) auto;gap:12px;align-items:end}
+.search-actions{display:flex;gap:8px;flex-wrap:wrap}
+.result-count{margin:14px 0;color:#4b6b8a !important;font-size:14px}
+
+/* ---------- Modal Preview ---------- */
+#pdfPreviewModal > div{
+  border-radius:18px !important;
+  box-shadow:0 24px 60px rgba(11,61,117,.4) !important;
+}
+#pdfPreviewModal > div > div:first-child{
+  background:linear-gradient(135deg,#0b3d75,#1a6fc4) !important;
+}
+
+/* ---------- Dashboard search (khusus dashboard.php) ---------- */
+.dashboard-search{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 18px}
+.dashboard-search input{flex:1 1 260px;min-width:180px}
+.dashboard-search button{padding:11px 22px;border-radius:999px;border:0;cursor:pointer;font:inherit;font-weight:600;background:linear-gradient(135deg,#2e9be6,#1a6fc4);color:#fff}
+.dashboard-search a{padding:11px 22px;border-radius:999px;text-decoration:none;background:#e6f4fd;color:var(--blue-900);font-weight:600}
+
+/* ---------- Expiry badge (dashboard) ---------- */
+.expiry-badge{display:inline-block;padding:5px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.expiry-expired{color:#991b1b;background:#fee2e2}
+.expiry-warning{color:#854d0e;background:#fef3c7}
+.expiry-active{color:#166534;background:#dcfce7}
+.expiry-unknown{color:#475569;background:#e2e8f0}
+.expiry-date{display:block;margin-top:4px;color:#64748b;font-size:12px}
+
+/* ---------- Responsif ---------- */
+@media(max-width:850px){
+  .search-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+  .card{padding:18px !important}
+  .akbara-brand-banner{flex-direction:column;align-items:flex-start;gap:18px;padding:20px;border-radius:18px !important}
+  .akbara-brand-logo{flex-basis:auto;width:100%}
+  .akbara-logo-image{max-width:420px}
+  .search-grid{grid-template-columns:1fr}
+}
